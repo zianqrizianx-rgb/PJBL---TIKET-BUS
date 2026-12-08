@@ -1,0 +1,25 @@
+name: Build EXE Pemesanan Bus
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download Repository
+        uses: actions/checkout@v4
+
+      - name: Build C++ to EXE
+        shell: bash
+        run: |
+          g++ main.cpp -o PemesananBus.exe
+
+      - name: Upload File EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aplikasi-Pemesanan-Bus
+          path: PemesananBus.exe
